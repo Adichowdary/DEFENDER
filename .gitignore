@@ -1,0 +1,39 @@
+# Virtual environments
+.venv-build/
+.venv/
+venv/
+env/
+
+# Python bytecode & build artifacts
+__pycache__/
+*.py[cod]
+build/
+dist/
+
+# Secrets, keys, and certificates
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.cer
+*.crt
+
+# Runtime logs, databases, and temp files
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.tmp
+*.bak
+logs/
+
+# User-specific config & quarantine runtime data
+config.json
+Quarantine/
+quarantine/
+*.quarantined
+*.dpapi
+quarantine_index.json
+quarantine_journal.json

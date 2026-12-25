@@ -1,0 +1,398 @@
+[
+  {
+    "id": "EVAL-001",
+    "url": "https://www.wikipedia.org/wiki/Main_Page",
+    "category": "legitimate",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Standard HTTPS informational website with clean domain and path."
+  },
+  {
+    "id": "EVAL-002",
+    "url": "https://docs.github.com/en/get-started",
+    "category": "legitimate",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Legitimate documentation subdomain on a major developer platform."
+  },
+  {
+    "id": "EVAL-003",
+    "url": "https://www.bbc.co.uk/news",
+    "category": "legitimate",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Legitimate multi-part country-code TLD (.co.uk)."
+  },
+  {
+    "id": "EVAL-004",
+    "url": "https://www.paypal.com/signin",
+    "category": "legitimate",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Official brand domain with a single sign-in path segment; must not trigger impersonation or keyword alerts."
+  },
+  {
+    "id": "EVAL-005",
+    "url": "https://accounts.google.com/ServiceLogin",
+    "category": "legitimate",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Official Google sign-in domain."
+  },
+  {
+    "id": "EVAL-006",
+    "url": "https://my-app.github.io/docs",
+    "category": "legitimate",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Legitimate project hosted on multi-part public hosting suffix (.github.io)."
+  },
+  {
+    "id": "EVAL-007",
+    "url": "https://www.google.com/search?q=how+to+login+safely",
+    "category": "edge_case_fp",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Search query containing 'login' keyword; must not trigger phishing keyword rules."
+  },
+  {
+    "id": "EVAL-008",
+    "url": "https://example.com/cataloging/accountant-guide",
+    "category": "edge_case_fp",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Substring false-positive test: 'cataloging' contains 'login' and 'accountant' contains 'account'."
+  },
+  {
+    "id": "EVAL-009",
+    "url": "https://shop.example.com/products/running-shoes?utm_source=newsletter&utm_medium=email&utm_campaign=winter_collection_2026",
+    "category": "edge_case_fp",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Legitimate long marketing URL with UTM query parameters."
+  },
+  {
+    "id": "EVAL-010",
+    "url": "http://localhost:3000/dashboard",
+    "category": "edge_case_fp",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": ["UNENCRYPTED_HTTP", "DEV_PORT_NUMBER"],
+    "reason": "Local developer server on localhost dev port; dampening should keep it LOW_CONCERN."
+  },
+  {
+    "id": "EVAL-011",
+    "url": "https://münchen.de",
+    "category": "unicode_punycode",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": ["PUNYCODE_DOMAIN"],
+    "reason": "Legitimate single-script German IDN; should only produce a weak notice, not MEDIUM/HIGH."
+  },
+  {
+    "id": "EVAL-012",
+    "url": "https://café.example/menu",
+    "category": "unicode_punycode",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": ["PUNYCODE_DOMAIN"],
+    "reason": "Legitimate single-script Latin accented domain."
+  },
+  {
+    "id": "EVAL-013",
+    "url": "https://accounts.example.com/oauth?redirect_uri=https%3A%2F%2Fapp.partner.example%2Fcb",
+    "category": "redirect_parameter",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": ["EXTERNAL_REDIRECT_PARAM"],
+    "reason": "Benign OAuth-style external redirect parameter without other suspicious signals."
+  },
+  {
+    "id": "EVAL-014",
+    "url": "https://example.com/login",
+    "category": "edge_case_fp",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Single '/login' path on a normal HTTPS domain must not trigger keyword alerts."
+  },
+  {
+    "id": "EVAL-015",
+    "url": "https://www.docs.github.io/en/guide",
+    "category": "edge_case_fp",
+    "groundTruth": "benign",
+    "expectedRiskLevels": ["LOW_CONCERN"],
+    "expectedRules": [],
+    "reason": "Legitimate 4-label domain with www + github.io suffix."
+  },
+  {
+    "id": "EVAL-016",
+    "url": "https://paypal.com.verify-user.example/update",
+    "category": "synthetic_phishing",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["MISLEADING_SUBDOMAIN"],
+    "reason": "Brand and .com placed in subdomains before unrelated registrable domain."
+  },
+  {
+    "id": "EVAL-017",
+    "url": "https://bank.com@evil.example/signin",
+    "category": "synthetic_phishing",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["AT_SYMBOL_IN_AUTHORITY"],
+    "reason": "Classic '@' userinfo trick masking the actual destination host."
+  },
+  {
+    "id": "EVAL-018",
+    "url": "http://example.com/login/verify/password",
+    "category": "synthetic_phishing",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["UNENCRYPTED_HTTP", "MULTIPLE_SENSITIVE_KEYWORDS"],
+    "reason": "Unencrypted HTTP combined with multiple credential keywords (synergy rule)."
+  },
+  {
+    "id": "EVAL-019",
+    "url": "https://example.com//evil.example/login/verify",
+    "category": "synthetic_phishing",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["PATH_DOUBLE_SLASH", "PAIR_SENSITIVE_KEYWORDS"],
+    "reason": "Double-slash path anomaly combined with credential keywords."
+  },
+  {
+    "id": "EVAL-020",
+    "url": "https://secure-login-verify-account.tk/update",
+    "category": "synthetic_phishing",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["EXCESSIVE_HYPHENS", "HIGHER_RISK_TLD"],
+    "reason": "Heavily hyphenated domain on a commonly abused TLD."
+  },
+  {
+    "id": "EVAL-021",
+    "url": "https://a.b.c.d.example.com/login/verify/account",
+    "category": "synthetic_phishing",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["EXCESSIVE_SUBDOMAINS", "MULTIPLE_SENSITIVE_KEYWORDS"],
+    "reason": "Deeply nested subdomains combined with multiple sensitive keywords."
+  },
+  {
+    "id": "EVAL-022",
+    "url": "http://paypal.com@45.33.32.156:4444/login/verify/urgent/password",
+    "category": "synthetic_phishing",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["HIGH_CONCERN"],
+    "expectedRules": ["IP_HOSTNAME_PUBLIC", "AT_SYMBOL_IN_AUTHORITY", "UNUSUAL_PORT_NUMBER", "MULTIPLE_SENSITIVE_KEYWORDS"],
+    "reason": "Multi-indicator synthetic phishing URL combining IP, @, unusual port, HTTP, and keywords."
+  },
+  {
+    "id": "EVAL-023",
+    "url": "https://paypa1.example/signin",
+    "category": "typosquatting",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["TYPOSQUATTING_BRAND"],
+    "reason": "Visual substitution '1' for 'l' in PayPal."
+  },
+  {
+    "id": "EVAL-024",
+    "url": "https://rnicrosoft.com/account",
+    "category": "typosquatting",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["TYPOSQUATTING_BRAND"],
+    "reason": "Visual substitution 'rn' for 'm' in Microsoft."
+  },
+  {
+    "id": "EVAL-025",
+    "url": "https://g00gle.example/login",
+    "category": "typosquatting",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["TYPOSQUATTING_BRAND"],
+    "reason": "Visual substitution '00' for 'oo' in Google."
+  },
+  {
+    "id": "EVAL-026",
+    "url": "https://netflx.example/billing",
+    "category": "typosquatting",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["TYPOSQUATTING_BRAND"],
+    "reason": "Edit-distance 1 omission typosquatting of Netflix."
+  },
+  {
+    "id": "EVAL-027",
+    "url": "https://xn--pple-43d.com",
+    "category": "unicode_punycode",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["MIXED_SCRIPT_HOMOGRAPH"],
+    "reason": "Mixed Cyrillic + Latin homograph attack imitating apple.com."
+  },
+  {
+    "id": "EVAL-028",
+    "url": "https://xn--pple-43d.com/icloud/login/verify",
+    "category": "unicode_punycode",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["HIGH_CONCERN"],
+    "expectedRules": ["MIXED_SCRIPT_HOMOGRAPH", "PAIR_SENSITIVE_KEYWORDS"],
+    "reason": "Mixed-script homograph combined with brand path and credential keywords."
+  },
+  {
+    "id": "EVAL-029",
+    "url": "https://45.33.32.156/login",
+    "category": "obfuscated_ip",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["IP_HOSTNAME_PUBLIC"],
+    "reason": "Public IPv4 address used instead of domain name."
+  },
+  {
+    "id": "EVAL-030",
+    "url": "https://[2001:db8::1]/portal",
+    "category": "obfuscated_ip",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["IP_HOSTNAME_PUBLIC"],
+    "reason": "Public IPv6 address used instead of domain name."
+  },
+  {
+    "id": "EVAL-031",
+    "url": "http://2130706433/login",
+    "category": "obfuscated_ip",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["OBFUSCATED_IP_ADDRESS", "UNENCRYPTED_HTTP"],
+    "reason": "Decimal-encoded IPv4 address obfuscation."
+  },
+  {
+    "id": "EVAL-032",
+    "url": "http://0x7f.0.0.1/admin",
+    "category": "obfuscated_ip",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["OBFUSCATED_IP_ADDRESS", "UNENCRYPTED_HTTP"],
+    "reason": "Hexadecimal IPv4 address obfuscation."
+  },
+  {
+    "id": "EVAL-033",
+    "url": "http://0177.0.0.1/signin",
+    "category": "obfuscated_ip",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["OBFUSCATED_IP_ADDRESS", "UNENCRYPTED_HTTP"],
+    "reason": "Octal IPv4 address obfuscation."
+  },
+  {
+    "id": "EVAL-034",
+    "url": "https://example.com/auth?next=https%3A%2F%2F45.33.32.156%2Flogin",
+    "category": "redirect_parameter",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["SUSPICIOUS_REDIRECT_TARGET"],
+    "reason": "External redirect parameter pointing to a raw IP address."
+  },
+  {
+    "id": "EVAL-035",
+    "url": "https://example.com/auth?next=%252f%252fevil.example",
+    "category": "redirect_parameter",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["DOUBLE_ENCODED_URL"],
+    "reason": "Double-encoded redirect path obfuscation."
+  },
+  {
+    "id": "EVAL-036",
+    "url": "https://bit.ly/3xExample?url=https%3A%2F%2Fother.example%2Flogin",
+    "category": "redirect_parameter",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["URL_SHORTENER", "EXTERNAL_REDIRECT_PARAM"],
+    "reason": "URL shortener combined with external redirect parameter (synergy rule)."
+  },
+  {
+    "id": "EVAL-037",
+    "url": "https://example.com:4444/login",
+    "category": "synthetic_phishing",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["UNUSUAL_PORT_NUMBER"],
+    "reason": "Unusual non-web port 4444 used for a login endpoint."
+  },
+  {
+    "id": "EVAL-038",
+    "url": "https://evil.example/paypal/verify/account",
+    "category": "synthetic_phishing",
+    "groundTruth": "suspicious",
+    "expectedRiskLevels": ["MEDIUM_CONCERN", "HIGH_CONCERN"],
+    "expectedRules": ["BRAND_IN_PATH_MISMATCH", "PAIR_SENSITIVE_KEYWORDS"],
+    "reason": "Brand in path on unrelated domain combined with account verification keywords."
+  },
+  {
+    "id": "EVAL-039",
+    "url": "",
+    "category": "malformed_invalid",
+    "groundTruth": "invalid",
+    "expectedRiskLevels": ["INVALID"],
+    "expectedRules": [],
+    "reason": "Empty input should be rejected cleanly by url-validator."
+  },
+  {
+    "id": "EVAL-040",
+    "url": "http://",
+    "category": "malformed_invalid",
+    "groundTruth": "invalid",
+    "expectedRiskLevels": ["INVALID"],
+    "expectedRules": [],
+    "reason": "Malformed URL missing host."
+  },
+  {
+    "id": "EVAL-041",
+    "url": "javascript:alert(1)",
+    "category": "malformed_invalid",
+    "groundTruth": "invalid",
+    "expectedRiskLevels": ["INVALID"],
+    "expectedRules": [],
+    "reason": "Dangerous javascript: scheme must be rejected."
+  },
+  {
+    "id": "EVAL-042",
+    "url": "data:text/html,<script>alert(1)</script>",
+    "category": "malformed_invalid",
+    "groundTruth": "invalid",
+    "expectedRiskLevels": ["INVALID"],
+    "expectedRules": [],
+    "reason": "Dangerous data: scheme must be rejected."
+  },
+  {
+    "id": "EVAL-043",
+    "url": "file:///etc/passwd",
+    "category": "malformed_invalid",
+    "groundTruth": "invalid",
+    "expectedRiskLevels": ["INVALID"],
+    "expectedRules": [],
+    "reason": "Local file: scheme must be rejected."
+  },
+  {
+    "id": "EVAL-044",
+    "url": "https://example..com",
+    "category": "malformed_invalid",
+    "groundTruth": "invalid",
+    "expectedRiskLevels": ["INVALID"],
+    "expectedRules": [],
+    "reason": "Malformed hostname with empty label."
+  }
+]

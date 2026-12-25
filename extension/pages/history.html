@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEFENDER — Scan History</title>
+  <link rel="stylesheet" href="history.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <img
+          src="../assets/icons/icon48.png"
+          alt="DEFENDER Logo"
+          class="brand-logo"
+          width="28"
+          height="28"
+        />
+        <span class="brand-name">DEFENDER</span>
+      </div>
+      <nav class="top-nav" aria-label="Page navigation">
+        <a href="history.html" class="nav-link active" aria-current="page" data-i18n="nav.history">History</a>
+        <a href="quarantine.html" class="nav-link" data-i18n="nav.quarantine">Quarantine</a>
+        <a href="settings.html" class="nav-link" data-i18n="nav.settings">Settings</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" data-i18n="history.title">Local Scan History</h1>
+          <p class="page-subtitle" data-i18n="history.subtitle">
+            Shows up to your 20 most recent user-initiated website checks, stored only on this device.
+          </p>
+        </div>
+
+        <div class="clear-controls">
+          <button id="clear-history-btn" type="button" class="danger-outline-btn" data-i18n="history.clearBtn">
+            Clear History
+          </button>
+          <div id="confirm-group" class="confirm-group hidden">
+            <span class="confirm-label" data-i18n="history.confirmPrompt">Delete all saved scans?</span>
+            <button id="confirm-clear-btn" type="button" class="danger-btn" data-i18n="history.confirmBtn">Confirm</button>
+            <button id="cancel-clear-btn" type="button" class="secondary-btn" data-i18n="history.cancelBtn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner hidden" role="status"></div>
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+      <section id="empty-state" class="empty-state hidden">
+        <h2 class="empty-title" data-i18n="history.emptyTitle">No scans recorded yet</h2>
+        <p class="empty-text" data-i18n="history.emptyText">
+          When you check a website link using the DEFENDER popup, your recent checks will appear here.
+        </p>
+      </section>
+
+      <ul id="history-list" class="history-list" aria-label="Saved website scans"></ul>
+    </main>
+  </div>
+
+  <script type="module" src="history.js"></script>
+</body>
+</html>

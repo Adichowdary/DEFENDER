@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEFENDER — Quarantine</title>
+  <link rel="stylesheet" href="quarantine.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <img
+          src="../assets/icons/icon48.png"
+          alt="DEFENDER Logo"
+          class="brand-logo"
+          width="28"
+          height="28"
+        />
+        <span class="brand-name">DEFENDER</span>
+      </div>
+      <nav class="top-nav" aria-label="Page navigation">
+        <a href="history.html" class="nav-link" data-i18n="nav.history">History</a>
+        <a href="quarantine.html" class="nav-link active" aria-current="page" data-i18n="nav.quarantine">Quarantine</a>
+        <a href="settings.html" class="nav-link" data-i18n="nav.settings">Settings</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" data-i18n="quarantine.title">Quarantine &amp; File Management</h1>
+          <p class="page-subtitle" data-i18n="quarantine.subtitle">
+            Suspicious files moved here are isolated locally and cannot be executed accidentally.
+          </p>
+        </div>
+        <button id="refresh-btn" type="button" class="secondary-btn" data-i18n="quarantine.refreshBtn">
+          Refresh
+        </button>
+      </div>
+
+      <div id="status-banner" class="status-banner hidden" role="status"></div>
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+      <section class="section-block" aria-labelledby="candidates-heading">
+        <h2 id="candidates-heading" class="section-title" data-i18n="quarantine.candidatesTitle">
+          Flagged Downloads Eligible for Quarantine
+        </h2>
+        <p id="candidates-empty" class="empty-inline hidden" data-i18n="quarantine.candidatesEmpty">
+          No flagged downloads waiting for quarantine.
+        </p>
+        <ul id="candidates-list" class="item-list"></ul>
+      </section>
+
+      <section class="section-block" aria-labelledby="vault-heading">
+        <h2 id="vault-heading" class="section-title" data-i18n="quarantine.vaultTitle">
+          Quarantined Files
+        </h2>
+        <section id="empty-state" class="empty-state hidden">
+          <h3 class="empty-title" data-i18n="quarantine.emptyTitle">No quarantined files</h3>
+          <p class="empty-text" data-i18n="quarantine.emptyText">
+            Files you choose to quarantine will appear here with their SHA-256 hash, scan verdict, and restore/delete controls.
+          </p>
+        </section>
+        <ul id="quarantine-list" class="item-list" aria-label="Quarantined files"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="quarantine.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEFENDER — Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <img
+          src="../assets/icons/icon48.png"
+          alt="DEFENDER Logo"
+          class="brand-logo"
+          width="28"
+          height="28"
+        />
+        <span class="brand-name">DEFENDER</span>
+      </div>
+      <nav class="top-nav" aria-label="Page navigation">
+        <a href="history.html" class="nav-link" data-i18n="nav.history">History</a>
+        <a href="quarantine.html" class="nav-link" data-i18n="nav.quarantine">Quarantine</a>
+        <a href="settings.html" class="nav-link active" aria-current="page" data-i18n="nav.settings">Settings</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title" data-i18n="settings.title">Settings &amp; Information</h1>
+      <p class="page-subtitle" data-i18n="settings.subtitle">Learn how DEFENDER works and manage your local scan data.</p>
+
+      <div id="status-banner" class="status-banner hidden" role="status"></div>
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+      <section class="info-card">
+        <h2 class="card-title" data-i18n="settings.languageTitle">Language</h2>
+        <p class="card-text" data-i18n="settings.languageDesc">
+          Choose your preferred display language for warnings and menus.
+        </p>
+        <div class="language-row">
+          <label for="language-select" class="language-label" data-i18n="settings.languageLabel">
+            Display Language
+          </label>
+          <select id="language-select" class="language-select">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h2 class="card-title" data-i18n="settings.scanPrefsTitle">Download Scan Preferences</h2>
+        <p class="card-text" data-i18n="settings.scanPrefsDesc">
+          Choose which downloaded file categories DEFENDER should scan locally. Suspicious disguises and double extensions are always checked.
+        </p>
+        <div class="prefs-grid">
+          <label class="pref-item"><input type="checkbox" data-pref-key="documents" /> <span data-i18n="settings.pref.documents">Documents (PDF, Office, RTF)</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="executables" /> <span data-i18n="settings.pref.executables">Executables (EXE, DLL, MSI, SYS, SCR)</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="scripts" /> <span data-i18n="settings.pref.scripts">Scripts (JS, VBS, BAT, CMD, PS1, PY, SH)</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="archives" /> <span data-i18n="settings.pref.archives">Archives (ZIP, RAR, 7Z, TAR, GZ)</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="androidPackages" /> <span data-i18n="settings.pref.androidPackages">Android Packages (APK)</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="images" /> <span data-i18n="settings.pref.images">Images (JPG, PNG, GIF, BMP, WEBP, TIFF, SVG)</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="audio" /> <span data-i18n="settings.pref.audio">Audio (MP3, WAV, AAC, FLAC, OGG, M4A, WMA)</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="videos" /> <span data-i18n="settings.pref.videos">Videos (MP4, MKV, AVI, MOV, WEBM, WMV, MPEG)</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="downloadNotifications" /> <span data-i18n="settings.pref.downloadNotifications">Show single download notification</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="suspiciousWarnings" /> <span data-i18n="settings.pref.suspiciousWarnings">Show suspicious download warnings</span></label>
+          <label class="pref-item"><input type="checkbox" data-pref-key="clamavEnabled" /> <span data-i18n="settings.pref.clamavEnabled">Use local ClamAV antivirus when installed</span></label>
+        </div>
+        <p class="card-text">
+          <span data-i18n="settings.clamavStatusLabel">Local ClamAV status:</span>
+          <strong id="clamav-status-text">Checking...</strong>
+        </p>
+      </section>
+
+      <section class="info-card">
+        <h2 class="card-title" data-i18n="settings.aboutTitle">About DEFENDER</h2>
+        <p class="card-text" data-i18n="settings.aboutText">
+          DEFENDER is a privacy-first browser security extension designed to help everyday internet users
+          spot suspicious website links before trusting them. It turns technical URL warning signs into
+          clear, plain-language guidance.
+        </p>
+      </section>
+
+      <section class="info-card">
+        <h2 class="card-title" data-i18n="settings.howTitle">How Protection Works</h2>
+        <p class="card-text" data-i18n="settings.howText1">
+          When you paste a link and click Check Website, DEFENDER inspects the web address
+          locally inside your browser using rule-based checks such as IP-address hostnames, Punycode
+          look-alike domains, misleading subdomains, unusual ports, encoding tricks, and suspicious
+          keyword combinations.
+        </p>
+        <p class="card-text" data-i18n="settings.howText2">
+          Important limits: Local rule-based analysis cannot detect every phishing site,
+          and a low-concern result or HTTPS padlock does not guarantee that a website is safe or legitimate.
+        </p>
+      </section>
+
+      <section class="info-card">
+        <h2 class="card-title" data-i18n="settings.privacyTitle">Privacy</h2>
+        <ul class="privacy-list">
+          <li data-i18n="settings.privacy1">All link checks run 100% locally in your browser.</li>
+          <li data-i18n="settings.privacy2">DEFENDER never sends the URLs you check to external servers or third-party APIs.</li>
+          <li data-i18n="settings.privacy3">DEFENDER does not track your browsing history, passwords, cookies, or form inputs.</li>
+          <li data-i18n="settings.privacy4">Only links you explicitly check are saved to your device's local extension storage (up to 20 items).</li>
+        </ul>
+      </section>
+
+      <section class="info-card">
+        <h2 class="card-title" data-i18n="incident.heading">What should I do now?</h2>
+        <ul class="privacy-list">
+          <li data-i18n="incident.item1">Do not enter passwords, OTPs, or payment details on a suspicious page.</li>
+          <li data-i18n="incident.item2">Close the suspicious page immediately.</li>
+          <li data-i18n="incident.item3">If you already entered a password, change it right away using the official website directly.</li>
+          <li data-i18n="incident.item4">If financial, card, or UPI details were exposed, contact your bank immediately.</li>
+          <li data-i18n="incident.item5">India Cybercrime Helpline: 1930</li>
+          <li data-i18n="incident.item6">Official Reporting Portal: https://cybercrime.gov.in/</li>
+        </ul>
+      </section>
+
+      <section class="info-card">
+        <h2 class="card-title" data-i18n="settings.dataTitle">Data Management</h2>
+        <p class="card-text" data-i18n="settings.dataText">
+          Remove all locally saved website checks from this browser.
+        </p>
+        <div class="data-actions">
+          <button id="clear-history-btn" type="button" class="danger-outline-btn" data-i18n="settings.clearHistoryBtn">
+            Clear Scan History
+          </button>
+          <div id="confirm-group" class="confirm-group hidden">
+            <span class="confirm-label" data-i18n="settings.confirmPrompt">Clear all saved scans?</span>
+            <button id="confirm-clear-btn" type="button" class="danger-btn" data-i18n="history.confirmBtn">Confirm</button>
+            <button id="cancel-clear-btn" type="button" class="secondary-btn" data-i18n="history.cancelBtn">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-card version-card">
+        <h2 class="card-title" data-i18n="settings.versionTitle">Version Information</h2>
+        <p class="card-text">
+          <strong>DEFENDER</strong> &mdash; <span id="extension-version">1.0.0</span> (<span data-i18n="settings.versionLabel">Phase 2.6</span>)
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

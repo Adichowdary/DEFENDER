@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEFENDER</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <img
+          src="../assets/icons/icon48.png"
+          alt="DEFENDER Logo"
+          class="brand-logo"
+          width="28"
+          height="28"
+        />
+        <span class="brand-name">DEFENDER</span>
+      </div>
+      <div class="status-pill" title="All checks run locally in your browser">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="status.ready">Local Analysis Ready</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="checker-card" aria-labelledby="checker-heading">
+        <h1 id="checker-heading" class="checker-title" data-i18n="popup.heading">Check a website</h1>
+        <p class="checker-subtitle" data-i18n="popup.subtitle">Paste a link to check for suspicious activity.</p>
+
+        <form id="url-form" class="url-form" novalidate>
+          <label for="url-input" class="sr-only">Website URL</label>
+          <div class="input-wrapper">
+            <input
+              id="url-input"
+              name="url"
+              type="text"
+              inputmode="url"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="https://example.com"
+              data-i18n-placeholder="popup.placeholder"
+              aria-describedby="input-error"
+            />
+            <button
+              id="clear-input-btn"
+              type="button"
+              class="clear-input-btn hidden"
+              aria-label="Clear URL input"
+              data-i18n-aria="popup.clearInputAria"
+              title="Clear"
+            >
+              &times;
+            </button>
+          </div>
+          <p id="input-error" class="input-error hidden" role="alert"></p>
+          <button id="check-btn" type="submit" class="primary-btn" data-i18n="popup.checkBtn">
+            Check Website
+          </button>
+        </form>
+      </section>
+
+      <section id="results-section" class="results-section hidden" aria-live="polite">
+        <div id="risk-banner" class="risk-banner">
+          <div class="risk-banner-top">
+            <div class="traffic-light-group">
+              <span id="traffic-light-dot" class="traffic-light-dot" aria-hidden="true"></span>
+              <span id="risk-badge" class="risk-badge">LOW CONCERN</span>
+            </div>
+            <span id="risk-score" class="risk-score">Score: 0/100</span>
+          </div>
+          <p id="risk-summary" class="risk-summary"></p>
+          <p id="destination-domain" class="destination-domain"></p>
+          <p id="scanned-url-display" class="scanned-url"></p>
+        </div>
+
+        <div class="findings-card">
+          <h2 class="section-label" data-i18n="popup.indicatorsHeading">Detected Warning Indicators</h2>
+          <p id="breakdown-text" class="breakdown-text"></p>
+          <ul id="findings-list" class="findings-list"></ul>
+          <p id="no-findings-msg" class="no-findings-msg hidden" data-i18n="popup.noFindings">
+            No obvious suspicious URL patterns were found by local checks.
+          </p>
+        </div>
+
+        <div class="action-card">
+          <h2 class="section-label" data-i18n="popup.recommendedActionHeading">Recommended Action</h2>
+          <p id="recommended-action" class="action-text"></p>
+        </div>
+
+        <section id="incident-card" class="incident-card" aria-labelledby="incident-heading">
+          <h2 id="incident-heading" class="section-label" data-i18n="incident.heading">What should I do now?</h2>
+          <ul class="incident-list">
+            <li data-i18n="incident.item1">Do not enter passwords, OTPs, or payment information.</li>
+            <li data-i18n="incident.item2">Close the suspicious page immediately.</li>
+            <li data-i18n="incident.item3">If you already entered a password, change it using the official website directly.</li>
+            <li data-i18n="incident.item4">If financial or card/UPI details were exposed, contact your bank immediately.</li>
+            <li data-i18n="incident.item5">India Cybercrime Helpline: 1930</li>
+            <li data-i18n="incident.item6">Official Reporting Portal: https://cybercrime.gov.in/</li>
+          </ul>
+        </section>
+
+        <aside class="disclaimer-box" aria-label="Important limitations">
+          <p class="disclaimer-title" data-i18n="disclaimer.title">Keep in mind</p>
+          <ul id="disclaimer-list" class="disclaimer-list"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Extension navigation">
+      <button type="button" class="nav-btn active" data-nav="home" data-i18n="nav.home" aria-current="page">
+        Home
+      </button>
+      <button type="button" class="nav-btn" data-nav="history" data-i18n="nav.history">
+        History
+      </button>
+      <button type="button" class="nav-btn" data-nav="quarantine" data-i18n="nav.quarantine">
+        Quarantine
+      </button>
+      <button type="button" class="nav-btn" data-nav="settings" data-i18n="nav.settings">
+        Settings
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
