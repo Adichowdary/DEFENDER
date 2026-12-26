@@ -34,12 +34,12 @@
 
 Inspected `%LOCALAPPDATA%\DEFENDER\Quarantine` and `%LOCALAPPDATA%\DEFENDER\Quarantine\quarantine_index.dpapi`:
 
-- `C:\Users\adich\AppData\Local\DEFENDER\Quarantine`:
+- `%LOCALAPPDATA%\DEFENDER\Quarantine`:
   - `NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)`
   - `BUILTIN\Administrators:(I)(OI)(CI)(F)`
   - `LAPTOP-TVCT6DP4\adich:(I)(OI)(CI)(F)`
   - `LAPTOP-TVCT6DP4\CodexSandboxUsers:(I)(OI)(CI)(RX)` (sandbox read/execute group on host)
-- `C:\Users\adich\AppData\Local\DEFENDER\Quarantine\quarantine_index.dpapi`:
+- `%LOCALAPPDATA%\DEFENDER\Quarantine\quarantine_index.dpapi`:
   - `NT AUTHORITY\SYSTEM:(I)(F)`
   - `BUILTIN\Administrators:(I)(F)`
   - `LAPTOP-TVCT6DP4\adich:(I)(F)`

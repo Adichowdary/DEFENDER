@@ -1,8 +1,8 @@
 # DEFENDER — Phase 2.3 Independent Detection Validation
 
 **Validation Date:** 2026-12-23  
-**Held-Out Dataset:** [defender-independent-dataset.json](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/tests/fixtures/defender-independent-dataset.json) (112 new cases, 0% overlap with Phase 2.1 dataset)  
-**Evaluator:** [evaluate-independent.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/scripts/evaluate-independent.js)  
+**Held-Out Dataset:** [defender-independent-dataset.json](../tests/fixtures/defender-independent-dataset.json) (112 new cases, 0% overlap with Phase 2.1 dataset)  
+**Evaluator:** [evaluate-independent.js](../scripts/evaluate-independent.js)  
 **Test Suite:** `node --test tests/*.test.js` (**50/50 tests passing**, 7 suites, 187.07 ms)
 
 ---

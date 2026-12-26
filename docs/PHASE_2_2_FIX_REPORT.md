@@ -2,17 +2,17 @@
 
 **Date:** 2026-12-23  
 **Test Suite:** `node --test tests/*.test.js` (**47/47 tests passing**, 6 suites, 173.94 ms)  
-**Evaluation Dataset:** [defender-evaluation-dataset.json](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/tests/fixtures/defender-evaluation-dataset.json) (44 entries, labels unchanged)
+**Evaluation Dataset:** [defender-evaluation-dataset.json](../tests/fixtures/defender-evaluation-dataset.json) (44 entries, labels unchanged)
 
 ---
 
 ## 1. Targeted Corrections Implemented
 
-### Fix 1: `PATH_DOUBLE_SLASH` in [obfuscation-rules.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/rules/obfuscation-rules.js)
+### Fix 1: `PATH_DOUBLE_SLASH` in [obfuscation-rules.js](../extension/scripts/rules/obfuscation-rules.js)
 - **Root Cause:** `validated.pathname.slice(1)` stripped the leading `/` from paths like `//evil.example/login/verify`, leaving `/evil.example/login/verify` and missing double slashes immediately following the hostname.
 - **Change:** Updated the check to `/\/\/+/.test(validated.pathname)` so both leading `//` right after the hostname and `//` deeper in the path are detected, while normal single-slash paths remain unaffected.
 
-### Fix 2: `BRAND_IN_PATH_MISMATCH` Correlation in [risk-engine.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/risk-engine.js)
+### Fix 2: `BRAND_IN_PATH_MISMATCH` Correlation in [risk-engine.js](../extension/scripts/risk-engine.js)
 - **Root Cause:** `BRAND_IN_PATH_MISMATCH` (`12`) + `PAIR_SENSITIVE_KEYWORDS` (`12`) summed to `24`, one point below the `MEDIUM_CONCERN` threshold (`25`).
 - **Change & Reasoning:** Added a modest, proportional **`+8` correlation bonus** (`Synergy 4`) when `BRAND_IN_PATH_MISMATCH` co-occurs with `PAIR_SENSITIVE_KEYWORDS` or `MULTIPLE_SENSITIVE_KEYWORDS`.
   - A benign article or blog URL mentioning a brand (e.g., `https://blog.example/paypal/annual-report`) scores `12` (`LOW_CONCERN`).

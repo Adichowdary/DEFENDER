@@ -37,3 +37,16 @@ quarantine/
 *.dpapi
 quarantine_index.json
 quarantine_journal.json
+
+# PyInstaller generated specs and stray installers/binaries
+*.spec
+*.exe
+*.msi
+
+# Packaged browser extensions
+*.crx
+
+# Node / OS clutter
+node_modules/
+.DS_Store
+Thumbs.db

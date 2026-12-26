@@ -8,18 +8,18 @@
 
 ## 1. Deliverables & Changes Implemented
 
-1. **Centralized Offline Translation System ([translations.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/i18n/translations.js))**
+1. **Centralized Offline Translation System ([translations.js](../extension/scripts/i18n/translations.js))**
    - Supports **English (`en`)**, **Hindi (`hi` — हिन्दी)**, and **Telugu (`te` — తెలుగు)** completely offline with zero external APIs.
    - `t(lang, key, fallback)` falls back to English (`en`) for missing keys or unsupported language codes.
    - `getSavedLanguage` / `saveLanguage` persist `defender_language` in `chrome.storage.local`.
 
 2. **Language-Aware UI & Service Worker**
-   - **[popup.html](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/popup/popup.html) & [popup.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/popup/popup.js)**: Translates headings, placeholders, buttons, traffic-light risk labels/summaries/actions, detection indicator titles/descriptions, validation error messages (by `reasonCode`), incident-response guidance (`1930` & `https://cybercrime.gov.in/`), disclaimers, and navigation. Actual URLs and domain names are **never** translated.
-   - **[history.html](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/pages/history.html) & [history.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/pages/history.js)**: Translates page header, empty state, confirmation dialog, risk badges, summaries, and finding titles; reacts immediately to `chrome.storage.onChanged`.
-   - **[settings.html](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/pages/settings.html), [settings.css](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/pages/settings.css), [settings.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/pages/settings.js)**: Added a **Language** selector (`English`, `हिन्दी (Hindi)`, `తెలుగు (Telugu)`) that saves to `chrome.storage.local` and updates the UI immediately.
-   - **[background.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/background.js)**: Localizes the `"Check this link with DEFENDER"` context-menu title on install and when `defender_language` changes.
+   - **[popup.html](../extension/popup/popup.html) & [popup.js](../extension/popup/popup.js)**: Translates headings, placeholders, buttons, traffic-light risk labels/summaries/actions, detection indicator titles/descriptions, validation error messages (by `reasonCode`), incident-response guidance (`1930` & `https://cybercrime.gov.in/`), disclaimers, and navigation. Actual URLs and domain names are **never** translated.
+   - **[history.html](../extension/pages/history.html) & [history.js](../extension/pages/history.js)**: Translates page header, empty state, confirmation dialog, risk badges, summaries, and finding titles; reacts immediately to `chrome.storage.onChanged`.
+   - **[settings.html](../extension/pages/settings.html), [settings.css](../extension/pages/settings.css), [settings.js](../extension/pages/settings.js)**: Added a **Language** selector (`English`, `हिन्दी (Hindi)`, `తెలుగు (Telugu)`) that saves to `chrome.storage.local` and updates the UI immediately.
+   - **[background.js](../extension/background.js)**: Localizes the `"Check this link with DEFENDER"` context-menu title on install and when `defender_language` changes.
 
-3. **Automated Tests ([phase26-i18n.test.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/tests/phase26-i18n.test.js))**
+3. **Automated Tests ([phase26-i18n.test.js](../tests/phase26-i18n.test.js))**
    - Added 6 tests verifying key parity across `en`, `hi`, `te`, English fallback, `chrome.storage.local` persistence, Devanagari/Telugu Unicode script rendering, `data-i18n` completeness across all HTML pages, and localized context-menu registration.
 
 ---

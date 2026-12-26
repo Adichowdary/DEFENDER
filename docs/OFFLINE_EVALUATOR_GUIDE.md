@@ -1,7 +1,7 @@
 # DEFENDER — Offline Evaluation Infrastructure Guide (Phase 2.6 Stage 1)
 
 ## Overview
-[evaluate-realworld.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/scripts/evaluate-realworld.js) provides a reproducible, 100% offline framework for evaluating DEFENDER against external or synthetic URL dataset manifests without making any network requests.
+[evaluate-realworld.js](../scripts/evaluate-realworld.js) provides a reproducible, 100% offline framework for evaluating DEFENDER against external or synthetic URL dataset manifests without making any network requests.
 
 ## Manifest Schema
 Every dataset JSON file must contain `metadata` and `entries`:

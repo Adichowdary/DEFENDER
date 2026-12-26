@@ -17,10 +17,10 @@
 4. **Delayed `filename` resolution in Chrome `onCreated` (`background.js`):** Chrome leaves `item.filename` empty on `onCreated` until `onDeterminingFilename`/`complete`; when `chrome.downloads.search` resolved `filePath` at completion, `updated.filename` remained `"unknown"`, preventing filename-extension mismatch checks in live Chrome.
 
 ## 3. Changes Made
-- **[file_inspector.py](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/agent/defender_agent/file_inspector.py):** Unsupported archives (`rar_archive`, `7z_archive`) and unknown binary files now return `UNKNOWN` (never `CLEAN`).
-- **[archive_inspector.py](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/agent/defender_agent/archive_inspector.py):** Added `ARCHIVE_NESTING_LIMIT_EXCEEDED` (`moderate`) when archive depth exceeds `MAX_NESTED_DEPTH` (2).
-- **[background.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/background.js):** Updated `SCAN_REQUEST` timeout to `25000 ms` and updated `updated.filename` + `updated.fileCategory` from `chrome.downloads.search` before sending `SCAN_REQUEST`.
-- **[test_file_intelligence.py](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/agent/tests/test_file_intelligence.py):** Added tests for unsupported formats (`bin`, `rar`), empty file SHA-256, exact `max_bytes` boundary, empty ZIP, depth-3 nested ZIP, and `>500` entry count ZIP.
+- **[file_inspector.py](../agent/defender_agent/file_inspector.py):** Unsupported archives (`rar_archive`, `7z_archive`) and unknown binary files now return `UNKNOWN` (never `CLEAN`).
+- **[archive_inspector.py](../agent/defender_agent/archive_inspector.py):** Added `ARCHIVE_NESTING_LIMIT_EXCEEDED` (`moderate`) when archive depth exceeds `MAX_NESTED_DEPTH` (2).
+- **[background.js](../extension/background.js):** Updated `SCAN_REQUEST` timeout to `25000 ms` and updated `updated.filename` + `updated.fileCategory` from `chrome.downloads.search` before sending `SCAN_REQUEST`.
+- **[test_file_intelligence.py](../agent/tests/test_file_intelligence.py):** Added tests for unsupported formats (`bin`, `rar`), empty file SHA-256, exact `max_bytes` boundary, empty ZIP, depth-3 nested ZIP, and `>500` entry count ZIP.
 
 ## 4. Python Test Results
 Executed `python -m unittest discover -s agent/tests -v`:

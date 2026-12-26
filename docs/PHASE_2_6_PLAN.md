@@ -11,11 +11,11 @@
 - **Automated Tests:** `61/61` passing across `8` suites (`node --test tests/*.test.js`).
 - **112-Case Regression Benchmark:** Precision `100.00%`, Recall `94.74%`, F1 `97.30%`, Specificity `100.00%`, Invalid Rejection `9/9`.
 - **104-Case Synthetic Held-Out Validation:** Precision `100.00%`, Recall `100.00%`, F1 `100.00%`, Specificity `100.00%`, Invalid Rejection `10/10`.
-- **Permissions:** Only `["storage"]` in [manifest.json](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/manifest.json).
+- **Permissions:** Only `["storage"]` in [manifest.json](../extension/manifest.json).
 
 ### Remaining Weaknesses Identified
 1. **Synthetic-Only Validation:** Current metrics are measured exclusively on synthetic reserved-domain fixtures (`example.com`, `example.org`, RFC 5737 IPs) and **do not** measure real-world phishing recall or false-positive rates on live web URLs.
-2. **Limited Public Suffix Coverage:** [public-suffixes.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/data/public-suffixes.js) uses a static 40-entry set, missing hundreds of real country-code and private hosting suffixes (e.g., `.co.id`, `.com.tr`, `.appspot.com`, `.firebaseapp.com`, `.workers.dev`), which can misidentify the registrable domain.
+2. **Limited Public Suffix Coverage:** [public-suffixes.js](../extension/scripts/data/public-suffixes.js) uses a static 40-entry set, missing hundreds of real country-code and private hosting suffixes (e.g., `.co.id`, `.com.tr`, `.appspot.com`, `.firebaseapp.com`, `.workers.dev`), which can misidentify the registrable domain.
 3. **Edit-Distance & Confusable Gaps:** `impersonation-rules.js` caps Damerau-Levenshtein distance at `1` to prevent false positives on short words, which misses 2-character typos on longer brands (e.g., `microsft` missing `o` + another typo, or `xn--gogle-1qa` -> `goglea`).
 4. **English-Only UI & No Incident-Response Guidance:** Ordinary users in India who encounter a phishing link need immediate, plain-language traffic-light guidance, **1930 / cybercrime.gov.in** reporting steps, and **Telugu (`te`) / Hindi (`hi`) / English (`en`)** support.
 5. **Manual Copy-Paste Friction:** Users currently must copy a link, open the toolbar popup, and paste it; a right-click **"Check this link"** context menu will make checking links before clicking effortless.

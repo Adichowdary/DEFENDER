@@ -22,7 +22,7 @@
 - **Videos:** `MP4, MKV, AVI, MOV, WEBM, WMV, MPEG`
 
 ### Critical Security Exceptions (Never Skipped)
-Before any skip policy is applied, `evaluate_scan_policy` in [file_inspector.py](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/agent/defender_agent/file_inspector.py) checks:
+Before any skip policy is applied, `evaluate_scan_policy` in [file_inspector.py](../agent/defender_agent/file_inspector.py) checks:
 1. **Double extensions** (`photo.jpg.exe`, `video.mp4.bat`)
 2. **RTLO spoofing** (`\u202e`, etc.)
 3. **4 KB magic-byte header** (`pe_executable`, `elf_executable`, `macho_executable`, `script_text`, or `<script>`/HTML/PowerShell payloads)
@@ -32,12 +32,12 @@ Before any skip policy is applied, `evaluate_scan_policy` in [file_inspector.py]
 ---
 
 ## 2. Files Changed
-- **[file_inspector.py](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/agent/defender_agent/file_inspector.py):** Added `DEFAULT_SCAN_PREFERENCES`, expanded magic-byte detection (audio/video/images/archives/documents), `evaluate_scan_policy`, and `EXECUTABLE_DISGUISED_AS_MEDIA` / `SCRIPT_DISGUISED_AS_MEDIA`.
-- **[message_validator.py](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/agent/defender_agent/message_validator.py) & [main.py](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/agent/defender_agent/main.py):** Added `scanPreferences` schema validation and `SKIPPED_BY_POLICY` response path (skipping `compute_sha256_streaming`).
-- **[downloads.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/storage/downloads.js):** Added `DEFAULT_SCAN_PREFERENCES`, `getScanPreferences`, and `saveScanPreferences`.
-- **[settings.html](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/pages/settings.html), [settings.css](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/pages/settings.css), [settings.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/pages/settings.js):** Added **Download Scan Preferences** UI with 8 category toggles.
-- **[translations.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/i18n/translations.js) & [background.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/background.js):** Added `en`, `hi`, `te` translations and wired `scanPreferences` + `SKIPPED_BY_POLICY` notification handling.
-- **Tests:** [test_category_filter.py](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/agent/tests/test_category_filter.py) and [phase34-file-intelligence.test.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/tests/phase34-file-intelligence.test.js).
+- **[file_inspector.py](../agent/defender_agent/file_inspector.py):** Added `DEFAULT_SCAN_PREFERENCES`, expanded magic-byte detection (audio/video/images/archives/documents), `evaluate_scan_policy`, and `EXECUTABLE_DISGUISED_AS_MEDIA` / `SCRIPT_DISGUISED_AS_MEDIA`.
+- **[message_validator.py](../agent/defender_agent/message_validator.py) & [main.py](../agent/defender_agent/main.py):** Added `scanPreferences` schema validation and `SKIPPED_BY_POLICY` response path (skipping `compute_sha256_streaming`).
+- **[downloads.js](../extension/storage/downloads.js):** Added `DEFAULT_SCAN_PREFERENCES`, `getScanPreferences`, and `saveScanPreferences`.
+- **[settings.html](../extension/pages/settings.html), [settings.css](../extension/pages/settings.css), [settings.js](../extension/pages/settings.js):** Added **Download Scan Preferences** UI with 8 category toggles.
+- **[translations.js](../extension/scripts/i18n/translations.js) & [background.js](../extension/background.js):** Added `en`, `hi`, `te` translations and wired `scanPreferences` + `SKIPPED_BY_POLICY` notification handling.
+- **Tests:** [test_category_filter.py](../agent/tests/test_category_filter.py) and [phase34-file-intelligence.test.js](../tests/phase34-file-intelligence.test.js).
 
 ---
 

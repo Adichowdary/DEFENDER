@@ -1,7 +1,7 @@
 {
     "name":  "com.defender.native_host",
     "description":  "DEFENDER Local Security Native Messaging Host",
-    "path":  "C:\\Users\\adich\\OneDrive\\Desktop\\DEFENDER\\agent\\native_host\\defender_host.bat",
+    "path":  "C:\\PATH\\TO\\DEFENDER\\agent\\native_host\\defender_host.bat",
     "type":  "stdio",
     "allowed_origins":  [
                             "chrome-extension://eigojejgianmfgapcgpjjjdihmpomjia/"

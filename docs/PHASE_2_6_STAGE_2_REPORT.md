@@ -7,19 +7,19 @@
 
 ## 1. Stage 2 Changes Implemented
 
-1. **Public Suffix List-Aware Domain Extraction ([public-suffixes.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/data/public-suffixes.js))**
+1. **Public Suffix List-Aware Domain Extraction ([public-suffixes.js](../extension/scripts/data/public-suffixes.js))**
    - Embedded a local compact PSL snapshot (`publicsuffix.org`, Snapshot Date: `2026-12-25`, License: `MPL-2.0`).
    - Implemented official PSL **exact**, **wildcard (`*.`)**, and **exception (`!`)** rules with longest-match precedence (`exception > exact/wildcard > default`).
    - Added Punycode-aware decoding before suffix matching so IDN multi-level domains (e.g., `docs.xn--mnchen-3ya.co.uk`) resolve their registrable domain accurately.
 
-2. **Expanded Unicode Confusables ([confusables.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/data/confusables.js))**
+2. **Expanded Unicode Confusables ([confusables.js](../extension/scripts/data/confusables.js))**
    - Added additional Greek (`ν`, `κ`, `η`), extended Latin (`ı`, `ł`, `ø`), Cyrillic (`ӏ`), and IPA (`ɡ`, `ɑ`) look-alikes while preserving legitimate single-script IDNs (`münchen.de`).
 
-3. **Calibrated Brand Impersonation ([impersonation-rules.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/rules/impersonation-rules.js))**
+3. **Calibrated Brand Impersonation ([impersonation-rules.js](../extension/scripts/rules/impersonation-rules.js))**
    - Kept `damerauLevenshtein === 1` for brands of length `5–8` (avoiding short-word false positives such as `maple` vs `apple`).
    - Enabled `damerauLevenshtein <= 2` **only** for long brands (`brand.length >= 9` and `candidateLabel.length >= 8`, e.g., `microsoft`, `wellsfargo`, `bankofamerica`, `instagram`).
 
-4. **Stage 2 Automated Tests ([phase26-domain-intelligence.test.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/tests/phase26-domain-intelligence.test.js))**
+4. **Stage 2 Automated Tests ([phase26-domain-intelligence.test.js](../tests/phase26-domain-intelligence.test.js))**
    - Added 7 unit/integration tests covering PSL metadata, exact multi-level suffixes, wildcard rules, exception precedence, IP/single-label/IDN handling, expanded confusables, and length-gated edit distance.
 
 ---

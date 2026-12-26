@@ -7,7 +7,7 @@
 
 ## 1. Phase 1 Codebase Audit
 
-A review of the existing Phase 1 modules ([url-validator.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/url-validator.js), [url-analyzer.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/url-analyzer.js), [risk-engine.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/risk-engine.js), and [history.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/storage/history.js)) confirms a clean, secure Manifest V3 foundation, while revealing specific detection and scoring limitations in the current 10 rule categories:
+A review of the existing Phase 1 modules ([url-validator.js](../extension/scripts/url-validator.js), [url-analyzer.js](../extension/scripts/url-analyzer.js), [risk-engine.js](../extension/scripts/risk-engine.js), and [history.js](../extension/storage/history.js)) confirms a clean, secure Manifest V3 foundation, while revealing specific detection and scoring limitations in the current 10 rule categories:
 
 | # | Phase 1 Rule / Module | Current Implementation | Identified Limitations |
 |---|-----------------------|------------------------|------------------------|

@@ -7,11 +7,11 @@
 
 ## 1. Changes Implemented
 
-1. **Punycode Brand Impersonation ([impersonation-rules.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/rules/impersonation-rules.js))**
+1. **Punycode Brand Impersonation ([impersonation-rules.js](../extension/scripts/rules/impersonation-rules.js))**
    - Derived the decoded Unicode second-level label (`context.decodedHostname`) and its normalized ASCII skeleton (`toAsciiSkeleton`) for Punycode/IDN domains, then ran visual substitution and bounded `damerauLevenshtein(..., brand) === 1` checks against `BRAND_REGISTRY`.
    - Preserved strict WHATWG `URL` IDNA validation in `url-validator.js` (malformed Punycode remains rejected) and kept legitimate single-script IDNs at `LOW_CONCERN`.
 
-2. **Encoded Credential Keyword Correlation ([risk-engine.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/extension/scripts/risk-engine.js))**
+2. **Encoded Credential Keyword Correlation ([risk-engine.js](../extension/scripts/risk-engine.js))**
    - Added **Synergy 6** (`+13` bounded adjustment) when `HEAVY_URL_ENCODING` co-occurs with `context.hasCredentialKeywordInPath`, `PAIR_SENSITIVE_KEYWORDS`, or `MULTIPLE_SENSITIVE_KEYWORDS` (`12 + 13 = 25` -> `MEDIUM_CONCERN`).
    - Normal `/login` pages (`0`) and benign encoded paths without credential terms (`12`) remain `LOW_CONCERN`.
 

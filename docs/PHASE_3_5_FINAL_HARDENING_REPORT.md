@@ -34,21 +34,21 @@
 
 ## 3. Windows ACL Review (`icacls`)
 
-Inspected `C:\Users\adich\AppData\Local` (`%LOCALAPPDATA%`), `%LOCALAPPDATA%\DEFENDER\Quarantine`, and `%LOCALAPPDATA%\DEFENDER\Quarantine\quarantine_index.dpapi`:
+Inspected `%LOCALAPPDATA%` (`%LOCALAPPDATA%`), `%LOCALAPPDATA%\DEFENDER\Quarantine`, and `%LOCALAPPDATA%\DEFENDER\Quarantine\quarantine_index.dpapi`:
 
-- `C:\Users\adich\AppData\Local`:
+- `%LOCALAPPDATA%`:
   - `LAPTOP-TVCT6DP4\CodexSandboxUsers:(I)(OI)(CI)(RX)`
   - `NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)`
   - `BUILTIN\Administrators:(I)(OI)(CI)(F)`
   - `LAPTOP-TVCT6DP4\adich:(I)(OI)(CI)(F)`
-- `C:\Users\adich\AppData\Local\DEFENDER\Quarantine`:
+- `%LOCALAPPDATA%\DEFENDER\Quarantine`:
   - `LAPTOP-TVCT6DP4\CodexSandboxUsers:(I)(OI)(CI)(RX)`
   - `NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)`
   - `BUILTIN\Administrators:(I)(OI)(CI)(F)`
   - `LAPTOP-TVCT6DP4\adich:(I)(OI)(CI)(F)`
 
 **Explanation of `CodexSandboxUsers:(RX)`:**
-- Inherited `(I)` from `C:\Users\adich\AppData\Local` as part of this Windows sandbox testing environment.
+- Inherited `(I)` from `%LOCALAPPDATA%` as part of this Windows sandbox testing environment.
 - It does **not** exist in a normal Windows 11 installation outside this sandbox.
 - Ordinary unauthorized users (`BUILTIN\Users`, `Everyone`) have **zero** permissions on `%LOCALAPPDATA%\DEFENDER\Quarantine` or `quarantine_index.dpapi`.
 - Because `CodexSandboxUsers:(RX)` is inherited from `%LOCALAPPDATA%` and required by the host sandbox environment, removing it blindly is unnecessary and potentially disruptive to sandboxed tooling.
@@ -69,7 +69,7 @@ Inspected `C:\Users\adich\AppData\Local` (`%LOCALAPPDATA%`), `%LOCALAPPDATA%\DEF
   cmd /c mklink "$testDir\file_link.txt" "$outsideDir\secret.txt"
   cmd /c mklink /D "$testDir\dir_link" "$outsideDir"
   cmd /c mklink /J "$testDir\junction_dir" "$outsideDir"
-  $env:PYTHONPATH = "C:\Users\adich\OneDrive\Desktop\DEFENDER\agent"
+  $env:PYTHONPATH = "<PROJECT_ROOT>\agent"
   python -m unittest agent.tests.test_quarantine -v
   Remove-Item -Recurse -Force $testDir, $outsideDir
   ```

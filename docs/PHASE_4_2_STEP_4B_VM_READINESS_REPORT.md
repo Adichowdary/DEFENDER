@@ -2,7 +2,7 @@
 
 **Final Status:** **`STEP 4B BLOCKED`**  
 **Date:** 2026-12-26  
-**Project:** `C:\Users\adich\OneDrive\Desktop\DEFENDER`
+**Project:** `<PROJECT_ROOT>`
 
 > **Strict Compliance Confirmations:**
 > - `DEFENDER-Setup-1.0.0.exe` was **not** executed.

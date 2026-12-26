@@ -4,10 +4,10 @@
 **Target Platform:** Windows 11 (x64/ARM64) + Google Chrome (Desktop, Manifest V3)  
 **Extension ID:** `eigojejgianmfgapcgpjjjdihmpomjia` (preserved)  
 **Companion Specifications:**
-- [MICROSOFT_DEFENDER_INTEGRATION_DESIGN.md](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/docs/MICROSOFT_DEFENDER_INTEGRATION_DESIGN.md)
-- [WINDOWS_INSTALLER_SECURITY_DESIGN.md](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/docs/WINDOWS_INSTALLER_SECURITY_DESIGN.md)
-- [DISTRIBUTION_AND_RELEASE_STRATEGY.md](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/docs/DISTRIBUTION_AND_RELEASE_STRATEGY.md)
-- [WINDOWS_DISTRIBUTION_TEST_PLAN.md](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/docs/WINDOWS_DISTRIBUTION_TEST_PLAN.md)
+- [MICROSOFT_DEFENDER_INTEGRATION_DESIGN.md](./MICROSOFT_DEFENDER_INTEGRATION_DESIGN.md)
+- [WINDOWS_INSTALLER_SECURITY_DESIGN.md](./WINDOWS_INSTALLER_SECURITY_DESIGN.md)
+- [DISTRIBUTION_AND_RELEASE_STRATEGY.md](./DISTRIBUTION_AND_RELEASE_STRATEGY.md)
+- [WINDOWS_DISTRIBUTION_TEST_PLAN.md](./WINDOWS_DISTRIBUTION_TEST_PLAN.md)
 
 ---
 
@@ -58,7 +58,7 @@ flowchart TD
 
 ## 4. Microsoft Defender Integration Summary
 
-Detailed specification in [MICROSOFT_DEFENDER_INTEGRATION_DESIGN.md](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/docs/MICROSOFT_DEFENDER_INTEGRATION_DESIGN.md):
+Detailed specification in [MICROSOFT_DEFENDER_INTEGRATION_DESIGN.md](./MICROSOFT_DEFENDER_INTEGRATION_DESIGN.md):
 - **Discovery:** Strictly `%ProgramData%\Microsoft\Windows Defender\Platform\<latest>\MpCmdRun.exe` or `%ProgramFiles%\Windows Defender\MpCmdRun.exe` (no `PATH` search, no UNC `\\`, no symlinks/reparse points).
 - **Status States:** `OPERATIONAL`, `REALTIME_DISABLED`, `PASSIVE_MODE`, `UNAVAILABLE`, `SIGNATURE_OUTDATED`, `SCAN_FAILED` (via read-only `WinDefend` service + `MSFT_MpComputerStatus` / `Get-MpComputerStatus` properties `AMRunningMode`, `RealTimeProtectionEnabled`, `AntivirusEnabled`, `AntivirusSignatureLastUpdated`).
 - **Scanning:** `[mpcmdrun_exe, "-Scan", "-ScanType", "3", "-File", str(canonical_path), "-DisableRemediation"]` with `shell=False`, `30s` timeout, `MAX_DEFENDER_FILE_BYTES = 250 MB`, bounded semaphore (`2`), and `encoding="utf-8", errors="replace"`.
@@ -106,7 +106,7 @@ Detailed specification in [MICROSOFT_DEFENDER_INTEGRATION_DESIGN.md](file:///c:/
 
 ## 7. Windows Installer & 8. Quarantine Preservation
 
-Detailed specification in [WINDOWS_INSTALLER_SECURITY_DESIGN.md](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/docs/WINDOWS_INSTALLER_SECURITY_DESIGN.md):
+Detailed specification in [WINDOWS_INSTALLER_SECURITY_DESIGN.md](./WINDOWS_INSTALLER_SECURITY_DESIGN.md):
 - **Single-Installer Flow:** PyInstaller bundles Python 3.14 + `cryptography` into `defender_agent.exe`; Inno Setup installs per-user (`PrivilegesRequired=lowest`) into `%LOCALAPPDATA%\DEFENDER\`, writes `defender_native_host.json`, registers `HKCU\Software\Google\Chrome\NativeMessagingHosts\com.defender.native_host`, checks Chrome & Defender status, and runs a post-install `PING` + `GET_AGENT_STATUS` self-test.
 - **Quarantine Preservation Guarantee:** Upgrades and standard uninstallation **never** delete `%LOCALAPPDATA%\DEFENDER\Quarantine` (`quarantine_index.dpapi` + `vault\*.quarantined`). Removal of quarantine data requires an explicit, separate opt-in warning checkbox during uninstall.
 
@@ -121,7 +121,7 @@ Detailed specification in [WINDOWS_INSTALLER_SECURITY_DESIGN.md](file:///c:/User
 
 ## 10. Distribution Strategy Summary
 
-Detailed comparison in [DISTRIBUTION_AND_RELEASE_STRATEGY.md](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/docs/DISTRIBUTION_AND_RELEASE_STRATEGY.md):
+Detailed comparison in [DISTRIBUTION_AND_RELEASE_STRATEGY.md](./DISTRIBUTION_AND_RELEASE_STRATEGY.md):
 - **Recommended Free Initial Release:** GitHub Releases (`DEFENDER-Setup.exe` + published `SHA256SUMS.txt`) + unpacked/CRX Chrome extension (or CWS once `$5.00 USD` fee is paid), transparently documenting SmartScreen warnings for unsigned binaries.
 - **Recommended Future Production Release:** Chrome Web Store (`$5.00 USD` one-time fee, permanent extension ID) + Authenticode-signed `defender_agent.exe` & `DEFENDER-Setup.exe` (paid OV/EV certificate + RFC 3161 timestamping; note that per Microsoft Learn, EV no longer grants an instant SmartScreen bypass and builds reputation over time).
 
@@ -129,7 +129,7 @@ Detailed comparison in [DISTRIBUTION_AND_RELEASE_STRATEGY.md](file:///c:/Users/a
 
 ## 11. Testing & Acceptance Criteria
 
-Detailed plan in [WINDOWS_DISTRIBUTION_TEST_PLAN.md](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/docs/WINDOWS_DISTRIBUTION_TEST_PLAN.md):
+Detailed plan in [WINDOWS_DISTRIBUTION_TEST_PLAN.md](./WINDOWS_DISTRIBUTION_TEST_PLAN.md):
 - Separates **Already Passed** (`64` Python tests, `103` Node.js tests, Chrome `159.0.8154.113` Phase 3.5/3.6 E2E), **Automated Mocked**, **Real Windows + Defender**, **Optional ClamAV**, and **Not Yet Performed** (installer/upgrade/uninstall & live `MpCmdRun.exe` EICAR).
 
 ---

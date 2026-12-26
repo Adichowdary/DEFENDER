@@ -1,6 +1,6 @@
 # Microsoft Defender Integration Design (`microsoft_defender_scanner.py`)
 
-**Parent Blueprint:** [DEFENDER_WINDOWS_DISTRIBUTION_BLUEPRINT.md](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/docs/DEFENDER_WINDOWS_DISTRIBUTION_BLUEPRINT.md)
+**Parent Blueprint:** [DEFENDER_WINDOWS_DISTRIBUTION_BLUEPRINT.md](./DEFENDER_WINDOWS_DISTRIBUTION_BLUEPRINT.md)
 
 ---
 

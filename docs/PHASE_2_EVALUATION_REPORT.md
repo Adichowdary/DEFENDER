@@ -1,8 +1,8 @@
 # DEFENDER — Phase 2.1 Detection Quality Evaluation Report
 
 **Evaluation Date:** 2026-12-23  
-**Dataset:** [defender-evaluation-dataset.json](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/tests/fixtures/defender-evaluation-dataset.json) (44 synthetic entries)  
-**Evaluator:** [evaluate-detection.js](file:///c:/Users/adich/OneDrive/Desktop/DEFENDER/scripts/evaluate-detection.js)  
+**Dataset:** [defender-evaluation-dataset.json](../tests/fixtures/defender-evaluation-dataset.json) (44 synthetic entries)  
+**Evaluator:** [evaluate-detection.js](../scripts/evaluate-detection.js)  
 **Test Suite:** `node --test tests/*.test.js` (**45/45 tests passing**, 6 suites, 221.63 ms)
 
 ---
