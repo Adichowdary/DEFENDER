@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEFENDER Chrome Extension — Privacy Policy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="brand-title">DEFENDER</h1>
+      <span class="brand-badge">Chrome Extension Privacy Policy</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card" aria-labelledby="policy-heading">
+      <h2 id="policy-heading">Privacy Policy for DEFENDER (Chrome Extension v1.0.0)</h2>
+      <p class="meta-line">
+        <strong>Last Updated:</strong> December 26, 2026 &middot;
+        <strong>Developer:</strong> Jasti Adi
+      </p>
+    </section>
+
+    <nav class="toc-nav" aria-label="Privacy policy sections">
+      <h2 class="toc-title">Contents</h2>
+      <ol class="toc-list">
+        <li><a href="#intro">Introduction &amp; Developer Identity</a></li>
+        <li><a href="#processed">Information Processed</a></li>
+        <li><a href="#url-analysis">Local URL Analysis</a></li>
+        <li><a href="#browser-storage">Browser Storage &amp; Retained Records</a></li>
+        <li><a href="#downloads-agent">Download Protection &amp; Windows Agent</a></li>
+        <li><a href="#quarantine">Quarantine &amp; Local File Processing</a></li>
+        <li><a href="#av-engines">Microsoft Defender &amp; Optional ClamAV</a></li>
+        <li><a href="#network">External Network Communication</a></li>
+        <li><a href="#retention">Data Retention &amp; Deletion</a></li>
+        <li><a href="#permissions">Permissions &amp; Their Purposes</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#limitations">Security Limitations</a></li>
+        <li><a href="#changes">Policy Changes</a></li>
+        <li><a href="#contact">Contact Information</a></li>
+      </ol>
+    </nav>
+
+    <section id="intro" class="policy-section">
+      <h3>1. Introduction &amp; Developer Identity</h3>
+      <p>
+        DEFENDER is a privacy-focused Google Chrome (Manifest V3) browser security extension developed by
+        <strong>Jasti Adi</strong>. This Privacy Policy explains what information the DEFENDER Chrome extension
+        processes locally on your device, how it is stored, and how optional integration with the separate
+        DEFENDER Windows application works.
+      </p>
+    </section>
+
+    <section id="processed" class="policy-section">
+      <h3>2. Information Processed by the Extension</h3>
+      <p>
+        DEFENDER does <strong>not</strong> collect, transmit, or sell personal data to external servers.
+        However, to perform its security functions locally on your device, the extension processes:
+      </p>
+      <ul>
+        <li>Website URLs that you explicitly paste into the DEFENDER popup or select via the right-click context menu.</li>
+        <li>Browser download metadata reported by Chrome's <code>downloads</code> API (filename, file size, MIME type, source domain, local file path, timestamps, and scan status).</li>
+        <li>Your extension preferences (display language and download-scan category toggles).</li>
+      </ul>
+    </section>
+
+    <section id="url-analysis" class="policy-section">
+      <h3>3. Local URL Analysis</h3>
+      <p>
+        All URL validation, Public Suffix List-aware domain extraction, Punycode/confusable checks, brand
+        impersonation rules, and risk scoring run <strong>100% locally inside your browser</strong>.
+        DEFENDER never automatically visits, fetches, or submits checked URLs to external APIs or cloud services.
+      </p>
+    </section>
+
+    <section id="browser-storage" class="policy-section">
+      <h3>4. Browser Storage &amp; Retained Records</h3>
+      <p>
+        DEFENDER uses Chrome's local storage (<code>chrome.storage.local</code>) solely on your device for the following keys:
+      </p>
+      <ul>
+        <li><code>defender_scan_history</code>: Up to 20 of your most recent user-initiated URL checks (URL, risk score, rating, and timestamp). DEFENDER does not store general browsing history, passwords, cookies, or form inputs.</li>
+        <li><code>defender_pending_check</code>: Temporarily holds a right-clicked link URL until the DEFENDER popup opens and clears it.</li>
+        <li><code>defender_language</code>: Your selected display language (<code>en</code>, <code>hi</code>, or <code>te</code>).</li>
+        <li><code>defender_download_records</code>: Up to 30 recent local download metadata records and scan states.</li>
+        <li><code>defender_scan_preferences</code>: Your download-category and notification preferences.</li>
+        <li><code>defender_agent_unavailable_notified</code>: A boolean state flag used to avoid repeating the missing-agent notification across downloads.</li>
+      </ul>
+    </section>
+
+    <section id="downloads-agent" class="policy-section">
+      <h3>5. Download Protection &amp; Optional Windows Agent</h3>
+      <p>
+        Browser URL protection works independently without installing any Windows software. If you separately
+        install the optional local DEFENDER Windows Native Messaging application (<code>com.defender.native_host</code>),
+        the extension sends download metadata and local file-scan requests over Chrome's local <code>stdio</code>
+        Native Messaging channel exclusively to that local Windows agent on your computer.
+      </p>
+      <p>
+        If the optional Windows agent is not installed, Native Messaging requests fail locally on your device,
+        unscanned downloads are marked <code>SCAN_FAILED</code> (never <code>CLEAN</code>), and no data leaves your computer.
+      </p>
+    </section>
+
+    <section id="quarantine" class="policy-section">
+      <h3>6. Quarantine &amp; Local File Processing</h3>
+      <p>
+        File hashing (SHA-256), static file inspection, and encrypted quarantine (<code>%LOCALAPPDATA%\DEFENDER\Quarantine</code>)
+        are performed only when the optional DEFENDER Windows application is installed and only under your explicit
+        action. Files are never automatically executed, uploaded, or silently deleted.
+      </p>
+    </section>
+
+    <section id="av-engines" class="policy-section">
+      <h3>7. Microsoft Defender &amp; Optional ClamAV</h3>
+      <p>
+        When the optional DEFENDER Windows application is installed on Windows 10/11, it coordinates local file scans
+        with Microsoft Defender Antivirus (read-only status and <code>MpCmdRun.exe</code> on-demand scan with remediation
+        disabled) and, if you separately install and configure it locally, optional ClamAV. Any signature updates or
+        engine behavior of Microsoft Defender or ClamAV themselves are governed by their respective software providers.
+      </p>
+    </section>
+
+    <section id="network" class="policy-section">
+      <h3>8. External Network Communication</h3>
+      <p>
+        The DEFENDER Chrome extension makes <strong>zero</strong> background network requests (<code>fetch</code>,
+        <code>XMLHttpRequest</code>, or <code>WebSocket</code>), uses no analytics or advertising SDKs, and sends no
+        telemetry. External links shown in the interface (such as <code>https://cybercrime.gov.in/</code> or developer
+        links) open only when you explicitly click them.
+      </p>
+    </section>
+
+    <section id="retention" class="policy-section">
+      <h3>9. Data Retention &amp; Deletion</h3>
+      <p>
+        Scan history is capped at 20 records and download records at 30 records in <code>chrome.storage.local</code>.
+        You can delete all saved URL scan history at any time using <strong>Clear History</strong> (History page) or
+        <strong>Clear Scan History</strong> (Settings page). Uninstalling the DEFENDER extension removes all
+        <code>chrome.storage.local</code> data managed by Chrome.
+      </p>
+    </section>
+
+    <section id="permissions" class="policy-section">
+      <h3>10. Permissions &amp; Their Purposes</h3>
+      <ul>
+        <li><code>storage</code>: Saves up to 20 user-initiated URL checks, language preference, download preferences, and local download/notification state.</li>
+        <li><code>contextMenus</code>: Adds the "Check this link with DEFENDER" right-click option on links.</li>
+        <li><code>nativeMessaging</code>: Communicates locally with the optional DEFENDER Windows application when installed.</li>
+        <li><code>downloads</code>: Observes browser download lifecycle events for optional local file inspection.</li>
+        <li><code>notifications</code>: Displays a single non-intrusive status notification per download when enabled.</li>
+      </ul>
+      <p>DEFENDER requests <strong>zero</strong> website host permissions (<code>&lt;all_urls&gt;</code> is not requested).</p>
+    </section>
+
+    <section id="children" class="policy-section">
+      <h3>11. Children's Privacy</h3>
+      <p>
+        DEFENDER does not knowingly collect personal information from children or any users, as no personal data
+        is transmitted to the developer or third parties.
+      </p>
+    </section>
+
+    <section id="limitations" class="policy-section">
+      <h3>12. Security Limitations</h3>
+      <p>
+        DEFENDER provides local heuristic URL analysis and optional local integration layers. It does not replace
+        full antivirus software and cannot guarantee 100% malware or phishing detection. A <code>LOW CONCERN</code>
+        result does not guarantee a website is safe.
+      </p>
+    </section>
+
+    <section id="changes" class="policy-section">
+      <h3>13. Policy Changes</h3>
+      <p>
+        If DEFENDER's data handling or permissions change in a future release, this Privacy Policy will be updated
+        with a revised "Last Updated" date before publishing the updated extension.
+      </p>
+    </section>
+
+    <section id="contact" class="policy-section">
+      <h3>14. Contact Information</h3>
+      <p>
+        <strong>Developer:</strong> Jasti Adi
+      </p>
+      <p>
+        Support contact channels are provided through the official DEFENDER Chrome Web Store listing and the
+        official DEFENDER project repository.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    DEFENDER Chrome Extension &middot; Privacy-First Local Browser Protection &middot; Developed by Jasti Adi
+  </footer>
+</body>
+</html>
