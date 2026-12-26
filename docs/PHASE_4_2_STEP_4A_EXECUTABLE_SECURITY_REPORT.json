@@ -1,0 +1,66 @@
+{
+  "phase": "4.2",
+  "step": "4A",
+  "date": "2026-12-26",
+  "finalStatus": "STEP 4A PASS WITH LIMITATIONS",
+  "safetyConfirmations": {
+    "installerExecuted": false,
+    "registryModified": false,
+    "defenderSettingsModified": false,
+    "externalUploadsPerformed": false
+  },
+  "executables": {
+    "agent": {
+      "path": "dist\\defender_agent\\defender_agent.exe",
+      "exists": true,
+      "sizeBytes": 2326733,
+      "lastWriteTimeUtc": "2026-12-25T16:55:08.8325780Z",
+      "sha256": "89CA49C6A2BA89111F5ED2CB5A77D5F54D63CC59DB9038866A0AD1450531CECA",
+      "authenticodeStatus": "NotSigned",
+      "peMachine": "0x8664",
+      "peSubsystem": 3,
+      "manifestExecutionLevel": "asInvoker",
+      "distributionFileCount": 33,
+      "distributionTotalBytes": 29704120
+    },
+    "installer": {
+      "path": "dist\\installer\\DEFENDER-Setup-1.0.0.exe",
+      "exists": true,
+      "sizeBytes": 11455128,
+      "lastWriteTimeUtc": "2026-12-25T17:04:08.8830065Z",
+      "sha256": "1E00AFCE5679638364DDD810278F734E4EC090550ED7553FAAFC6319282CB5E2",
+      "authenticodeStatus": "NotSigned",
+      "peMachine": "0x14c",
+      "peSubsystem": 2,
+      "manifestExecutionLevel": "asInvoker",
+      "versionInfo": {
+        "productName": "DEFENDER",
+        "productVersion": "1.0.0",
+        "fileDescription": "DEFENDER Setup"
+      }
+    }
+  },
+  "staticInspection": {
+    "status": "PASS",
+    "bundledSecretsOrQuarantineData": false,
+    "unexpectedNetworkListenersOrHttpClients": false,
+    "shellTrueCalls": 0
+  },
+  "runtimeVerification": {
+    "target": "dist\\defender_agent\\defender_agent.exe",
+    "status": "PASS",
+    "ping": true,
+    "agentStatus": "READY",
+    "defenderStatus": "OPERATIONAL",
+    "harmlessPdfScanVerdict": "CLEAN",
+    "malformedJsonCode": "INVALID_JSON",
+    "oversizedMessageCode": "MESSAGE_TOO_LARGE",
+    "emptyInputExitCode": 0,
+    "truncatedFrameCode": "TRUNCATED_MESSAGE",
+    "stderrLoggingConfirmed": true
+  },
+  "installerExecutionTesting": {
+    "status": "NOT TESTED"
+  },
+  "confirmedDefects": []
+}
